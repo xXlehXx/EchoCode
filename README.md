@@ -1,19 +1,65 @@
-# EchoCode
-EchoCode v2 🎙️💻Tutor de programação acessível orientado por Inteligência Artificial, projetado sob os princípios do Design Universal para estudantes com deficiência visual (cegueira total ou baixa visão) e iniciantes em lógica computacional.📌 Visão Geral do ProdutoO ensino introdutório de programação costuma depender de ambientes visuais densos, editores complexos e materiais estáticos que criam barreiras para estudantes com deficiência visual. Leitores de tela genéricos frequentemente vocalizam símbolos sintáticos de maneira fragmentada, dificultando a compreensão dos conceitos fundamentais.Seguindo o modelo ágil de declaração de visão de produto:PARA estudantes de programação (com foco especial em pessoas com deficiência visual — cegueira ou baixa visão — e iniciantes em lógica computacional) que desejam aprender fundamentos de algoritmos e Python com autonomia;QUE enfrentam dificuldades com interfaces poluídas, leitores de tela que vocalizam símbolos de código de forma confusa e materiais estáticos;O EchoCode é um tutor interativo de programação áudio-nativo e de alto contraste projetado sob os princípios do Design Universal;QUE integra síntese de voz dedicada em segundo plano, navegação 100% operável por teclado físico e Inteligência Artificial Generativa (Google Gemini) para criar micro-aulas dinâmicas, questões de fixação e desafios de raciocínio lógico;AO CONTRÁRIO de buscadores tradicionais, chatbots genéricos ou IDEs convencionais que despejam blocos extensos de código e exigem navegação visual com o mouse;O NOSSO SOFTWARE oferece uma experiência guiada, limpa e livre de atritos, priorizando a consolidação do raciocínio lógico por meio de áudio natural, atalhos táteis intuitivos e feedback socrático instantâneo.✨ Principais FuncionalidadesMicro-Aulas Dinâmicas por IA: Gera explicações objetivas (em até 3 frases limpas para leitura oral natural) sobre qualquer tema de Python ou lógica de programação solicitado pelo estudante.Ciclo Pedagógico em 3 Etapas:Explicação Conceitual: Base teórica curta e direta, sem poluição de símbolos.Aquecimento (2 Questões): Múltipla escolha acionável diretamente pelas teclas A–D ou 1–4, com dicas socráticas em caso de erro.Desafio de Raciocínio Lógico: Pergunta objetiva respondida com apenas 1 ou 2 palavras, evitando barreiras de digitação de sintaxe complexa e avaliada pela IA com feedback falado.Motor de Voz Assíncrono (queue.Queue): Síntese de voz (pyttsx3) executada em thread dedicada com fila única e interrupção controlada, evitando sobreposição de falas ou congelamento da interface. Inclui ajuste fonético em tempo real ("EchoCode" $\rightarrow$ "Ecocoude").Interface de Alto Contraste & Navegação 100% Teclado: Construída com CustomTkinter (modo escuro profundo, tipografia ampliada e foco automático nos campos de entrada), eliminando a necessidade do mouse.⌨️ Atalhos de AcessibilidadeTecla / AtalhoAção no SistemaEnterInicia a aula, avança entre etapas ou envia a resposta do desafio lógico.Ctrl + RRepete imediatamente a última instrução falada pelo tutor.Ctrl + HSolicita e vocaliza uma dica pedagógica socrática para a etapa atual.A, B, C, D ou 1, 2, 3, 4Seleciona diretamente a alternativa nas questões de múltipla escolha.🏗️ Arquitetura do ProjetoO sistema adota uma arquitetura modular desacoplada entre camada de Inteligência Artificial e interface gráfica:EchoCode/
-├── app_gui.py          # Interface gráfica (CustomTkinter), atalhos de teclado e fila de voz (TTS)
-├── core_ia.py          # Camada de IA (Google Gemini), validação via Pydantic e fallback de modelos
-├── .env                # Variáveis de ambiente locais (chave GEMINI_API_KEY - ignorado pelo Git)
-├── .gitignore          # Regras de exclusão de arquivos sensíveis e temporários
-└── README.md           # Documentação técnica do projeto
-Destaques TécnicosContratos Estruturados com Pydantic: O módulo core_ia.py define esquemas rigorosos (Questao, DesafioPratico, AulaEchoCode, AvaliacaoCodigo), garantindo que a API retorne JSON validado e previsível.Fallback Automático de Modelos: Tenta primeiramente o modelo gemini-3.5-flash-lite (baixa latência) e, em caso de indisponibilidade, alterna automaticamente para o gemini-3.8-flash.🚀 Como Executar LocalmentePré-requisitosPython 3.10+ instalado.Uma chave de API válida do Google Gemini (Google AI Studio).No Linux: certifique-se de ter o sintetizador do sistema instalado (ex.: sudo apt install espeak-ng ou sudo pacman -S espeak-ng).Passo a PassoClone o repositório:git clone <https://github.com/xXlehXx/EchoCode>
-cd EchoCode
-Crie e ative um ambiente virtual:Windows (PowerShell / CMD):python -m venv .venv
-.venv\Scripts\activate
-Linux / macOS:python3 -m venv .venv
-source .venv/bin/activate
-Instale as dependências:pip install google-genai pydantic python-dotenv customtkinter pyttsx3
-Configure a chave da API:
-Crie um arquivo chamado .env na raiz do projeto e adicione:GEMINI_API_KEY=sua_chave_api_aqui
-Execute a aplicação:python app_gui.py
-🔄 Evolução: Versão 1 (v1) $\rightarrow$ Versão 2 (v2)v1 (Protótipo CLI): Operava exclusivamente em terminal (main.py) com temas estáticos armazenados em dados.json, chamadas síncronas de voz e correção por comparação literal de strings.v2 (Versão Atual): Separação modular (core_ia.py + app_gui.py), geração ilimitada de aulas via Gemini + Pydantic, fila de áudio assíncrona em thread dedicada, interface gráfica de alto contraste com bordas arredondadas e avaliação lógica inteligente.🎓 Contexto AcadêmicoProjeto desenvolvido no âmbito do curso de Licenciatura em Computação — Universidade de Brasília (UnB), com foco em Tecnologias Assistivas, Acessibilidade Digital e Ensino de Programação.
+<div align="center">
 
+# EchoCode v2
+
+**Tutor de programação acessível por áudio, alto contraste e navegação 100% via teclado físico**
+
+[![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
+[![CustomTkinter](https://img.shields.io/badge/UI-CustomTkinter-1E3A8A?style=for-the-badge)](https://github.com/TomSchimansky/CustomTkinter)
+[![Google Gemini](https://img.shields.io/badge/IA-Google%20Gemini-FACC15?style=for-the-badge&logo=googlegemini&logoColor=black)](https://ai.google.dev/)
+[![UnB](https://img.shields.io/badge/UnB-Licenciatura%20em%20Computa%C3%A7%C3%A3o-003366?style=for-the-badge)](https://unb.br/)
+
+</div>
+
+---
+
+## Sobre o Projeto
+
+O **EchoCode** é um tutor interativo de programação desenvolvido na **Universidade de Brasília (UnB)**, no curso de **Licenciatura em Computação**. Projetado sob os princípios do **Design Universal**, o sistema elimina barreiras visuais e sintáticas no ensino introdutório de programação, atendendo estudantes com **deficiência visual** (cegueira total ou baixa visão) e iniciantes em lógica computacional.
+
+---
+
+## Visão do Produto
+
+* **PARA** estudantes de programação (com foco em pessoas com deficiência visual — cegueira ou baixa visão — e iniciantes em lógica computacional) que querem aprender fundamentos de algoritmos e Python com autonomia;
+* **QUE** enfrentam ambientes visuais densos, leitores de tela que leem símbolos de código de forma confusa e materiais estáticos que não respondem às suas dúvidas;
+* **O EchoCode** é um tutor de programação áudio-nativo e de alto contraste;
+* **QUE** combina síntese de voz dedicada, navegação 100% pelo teclado físico e Inteligência Artificial (**Google Gemini**) para gerar micro-aulas dinâmicas, questões de aquecimento e desafios de raciocínio lógico com avaliação socrática;
+* **AO CONTRÁRIO** de buscadores tradicionais, chats genéricos ou IDEs pesadas que despejam blocos longos de código e exigem mouse;
+* **O NOSSO SOFTWARE** entrega um fluxo curto, limpo e previsível, focado em raciocínio lógico, áudio natural e atalhos diretos.
+
+---
+
+## Funcionalidades & Metodologia (3 Etapas)
+
+1. **Explicação Conceitual por Áudio:** Resumo objetivo em até **3 frases curtas**, escrito sem símbolos que atrapalhem a leitura em voz alta.
+2. **Aquecimento com 2 Questões:** Múltipla escolha com atalhos diretos no teclado (`A–D` ou `1–4`), dicas socráticas e feedback imediato.
+3. **Desafio de Raciocínio Lógico:** Pergunta conceitual respondida com apenas **1 ou 2 palavras** (evitando o atrito de digitar sintaxe complexa) e avaliada pela IA.
+
+### Diferenciais Técnicos
+* **Fila de Voz Assíncrona (`queue.Queue` + `pyttsx3`):** Executa em *thread* separada para não travar a janela e evitar sobreposição de falas, com ajuste fonético em tempo real (`EchoCode` → `Ecocoude`).
+* **Interface de Alto Contraste (`CustomTkinter`):** Visual escuro arredondado com tipografia ampliada e contraste marcante para facilitar a leitura.
+* **Contratos Estruturados com Pydantic & Fallback:** O `core_ia.py` valida a saída JSON da IA e alterna automaticamente entre `gemini-3.5-flash-lite` e `gemini-3.8-flash` em caso de instabilidade.
+
+---
+
+## Atalhos de Teclado
+
+| Tecla / Atalho | O que faz |
+| :--- | :--- |
+| **`Enter`** | Inicia a aula, avança da explicação ou envia a resposta do desafio |
+| **`A`, `B`, `C`, `D`** ou **`1`, `2`, `3`, `4`** | Escolhe a alternativa diretamente nas questões |
+| **`Ctrl + R`** | Repete a última fala do tutor |
+| **`Ctrl + H`** | Exibe e lê em voz alta uma dica para a etapa atual |
+
+---
+
+## Estrutura do Repositório
+
+```text
+EchoCode/
+├── app_gui.py        # Interface CustomTkinter, atalhos e fila de voz
+├── core_ia.py        # Integração com Gemini, esquemas Pydantic e fallback
+├── .env              # Chave GEMINI_API_KEY local (não vai para o GitHub)
+├── .gitignore        # Arquivos ignorados pelo Git
+└── README.md         # Documentação do projeto
